@@ -6,8 +6,79 @@
   "action": "publish",
   "version": "v1.2.0",
   "actor": "ymaheshwari1",
-  "status": "running",
+  "status": "completed",
   "createdAt": "2026-11-30T12:54:51.297Z",
   "steps": [],
-  "runUrl": "https://github.com/hotwax/products/actions/runs/46423111959"
+  "runUrl": "https://github.com/hotwax/products/actions/runs/46423111959",
+  "plan": {
+    "schemaVersion": 1,
+    "id": "f72cbb5f-1b18-4feb-95c2-0bd4fc3d2fff",
+    "repo": "hotwax/products",
+    "actor": "ymaheshwari1",
+    "toolsSha": "ec2e10970b12f022aa8e840ebb98a13b35f23bca",
+    "action": "publish",
+    "environment": "uat",
+    "version": "v1.2.0",
+    "targetDefault": null,
+    "build": [
+      "v1.2.0"
+    ],
+    "added": [],
+    "replaced": [
+      "v1.2.0"
+    ],
+    "removed": [],
+    "retained": [
+      "v1.2.0",
+      "v1.1.0"
+    ],
+    "previousDefault": "v1.2.0",
+    "nextDefault": "v1.2.0",
+    "rootChanges": false,
+    "confirmation": null,
+    "app": {
+      "id": "products",
+      "repo": "hotwax/products",
+      "name": "products"
+    },
+    "target": {
+      "project": "hotwax-digital-commerce-uat",
+      "site": "hotwax-products-uat",
+      "environment": "uat",
+      "origin": "https://hotwax-products-uat.web.app"
+    },
+    "baseFingerprint": "d4df656015b1b98c2238a7dc8bc610843e0d895ff4b3980232c566d902558e64",
+    "baseRelease": "sites/hotwax-products-uat/channels/live/releases/1794747468427000",
+    "sources": [
+      {
+        "version": "v1.2.0",
+        "appCommit": "8a074a11819ea64f36a56498f1c73d4d9a2c0e4b",
+        "frameworkCommit": "2d81ce390bc5d45bf926fcea3a4ff5acbdd1254e",
+        "frameworkPin": "v1.13.3",
+        "appId": "PRODUCTS",
+        "config": {
+          "appId": "PRODUCTS",
+          "environmentTypeId": "AppEnvDev",
+          "buildVersion": ""
+        }
+      }
+    ],
+    "sourceCommits": [
+      {
+        "version": "v1.2.0",
+        "appCommit": "8a074a11819ea64f36a56498f1c73d4d9a2c0e4b",
+        "frameworkCommit": "2d81ce390bc5d45bf926fcea3a4ff5acbdd1254e",
+        "frameworkPin": "v1.13.3",
+        "appId": "PRODUCTS"
+      }
+    ],
+    "createdAt": "2026-11-30T12:54:57.171Z",
+    "expiresAt": "2026-11-30T13:54:57.171Z",
+    "writable": true,
+    "warnings": [
+      "Already hosted and rebuilt in place: v1.2.0."
+    ],
+    "planSha": "0de9eaf667e21f48f89b5efd280c2cbdae420d03"
+  },
+  "finishedAt": "2026-11-30T12:54:59.970Z"
 }
