@@ -7,14 +7,14 @@
     "origin": "https://hotwax-products-uat.web.app"
   },
   "versions": [
-    "v1.1.0",
-    "v1.0.0"
+    "v1.2.0",
+    "v1.1.0"
   ],
-  "defaultVersion": "v1.1.0",
+  "defaultVersion": "v1.2.0",
   "configuredEnvironment": "AppEnvUAT",
-  "defaultSource": "Hosting manifest",
-  "checkedAt": "2026-10-29T13:10:17.137Z",
-  "deployedAt": "2026-10-24T15:29:34.319Z",
-  "release": "sites/hotwax-products-uat/channels/live/releases/1792855774319000",
-  "fileCount": 72
+  "defaultSource": "Compiled build metadata",
+  "checkedAt": "2026-11-30T12:54:55.235Z",
+  "deployedAt": "2026-11-15T12:57:48.427Z",
+  "release": "sites/hotwax-products-uat/channels/live/releases/1794747468427000",
+  "fileCount": 88
 }
