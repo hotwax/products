@@ -16,10 +16,6 @@ export const useUserStore = defineStore("user", {
       productStoreId: "",
       storeName: "None"
     } as any,
-    pwaState: {
-      updateExists: false,
-      registration: null as any
-    },
     timeZones: [] as any[],
     oms: "",
     // The app version this deployment is pinned to. undefined = not resolved yet, "" = no version
@@ -34,7 +30,6 @@ export const useUserStore = defineStore("user", {
     getPermissions: (state) => state.permissions,
     getUserProfile: (state) => state.current,
     getAppVersion: (state) => state.appVersion,
-    getPwaState: (state) => state.pwaState,
     getCurrentProductStore: (state) => state.currentProductStore,
     getUserTimeZone: (state) => state.current.timeZone,
     getAvailableTimeZones: (state) => state.timeZones,
@@ -203,10 +198,6 @@ export const useUserStore = defineStore("user", {
       } catch (error: any) {
         logger.error("Failed to fetch time zones", error)
       }
-    },
-    updatePwaState(payload: any) {
-      this.pwaState.registration = payload.registration
-      this.pwaState.updateExists = payload.updateExists
     },
     async postLogin() {
       try {
