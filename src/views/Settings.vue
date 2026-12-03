@@ -84,7 +84,7 @@
           <p v-if="builtDateTime" class="overline">
             {{ translate("Built") }}: {{ builtDateTime }}
           </p>
-          <ion-button v-if="userStore.getPwaState.updateExists" fill="outline" color="dark" size="small" @click="refreshApp()">
+          <ion-button v-if="updateAvailable" fill="outline" color="dark" size="small" @click="applyUpdate" data-testid="settings-app-update-btn">
             {{ translate("Update") }}
           </ion-button>
         </div>
@@ -230,7 +230,7 @@ import {
 import { closeOutline, openOutline, saveOutline, documentTextOutline } from "ionicons/icons"
 import { DateTime } from "luxon"
 import { computed, onBeforeMount, ref } from "vue"
-import { commonUtil, cookieHelper, translate, DxpLogsModal } from "@common"
+import { commonUtil, cookieHelper, translate, DxpLogsModal, useAppUpdate } from "@common"
 import { useAuth, isMoquiOmsRef } from "@common/composables/useAuth"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/vue-query"
 import DxpProductIdentifier from "@/components/settings/DxpProductIdentifier.vue"
@@ -303,12 +303,7 @@ async function saveUserTimeZone() {
   closeModal()
 }
 
-function refreshApp() {
-  userStore.updatePwaState({ registration: userStore.getPwaState.registration, updateExists: false })
-  if(!userStore.getPwaState.registration?.waiting) {return}
-
-  userStore.getPwaState.registration.waiting.postMessage({ type: "SKIP_WAITING" })
-}
+const { updateAvailable, applyUpdate } = useAppUpdate();
 
 function logout() {
   useAuth().logout({ isUserUnauthorised: false })

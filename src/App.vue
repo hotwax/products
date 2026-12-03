@@ -16,7 +16,7 @@
 import { IonApp, IonRouterOutlet, IonSplitPane, loadingController } from "@ionic/vue"
 import { computed, onMounted, onUnmounted, ref, watch } from "vue"
 import { Settings } from "luxon"
-import { FastTravel, translate, useSessionChangeAlert } from "@common"
+import { FastTravel, translate, useSessionChangeAlert, useAppUpdate } from "@common"
 
 import Menu from "@/components/Menu.vue"
 import emitter from "@/event-bus"
@@ -60,7 +60,11 @@ function dismissLoader() {
   }
 }
 
+// Shows the framework's update toast; it never reloads on its own, so unsaved work is safe.
+const { startAppUpdateWatch } = useAppUpdate();
+
 onMounted(async () => {
+  startAppUpdateWatch();
   loader.value = await loadingController.create({
     message: translate("Click the backdrop to dismiss."),
     translucent: true,
