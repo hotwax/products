@@ -65,30 +65,18 @@
       </ion-select-option>
     </ion-select>
 
-    <ion-input
-      class="tag-filter-trigger"
-      :label="translate('Tags')"
-      label-placement="stacked"
-      fill="outline"
-      :value="tagsLabel"
-      readonly
-      @click="$emit('openTags')"
-      @keydown.enter="$emit('openTags')"
-    >
-      <ion-icon
-        slot="end"
-        :icon="chevronDownOutline"
-        color="medium"
-        aria-hidden="true"
-      />
-    </ion-input>
+    <ion-item button detail lines="none" @click="$emit('openTags')">
+      <ion-label>
+        {{ translate("Tags") }}
+        <p>{{ tagsLabel }}</p>
+      </ion-label>
+    </ion-item>
   </SearchFilterCard>
 </template>
 
 <script setup lang="ts">
 import { translate } from "@common"
-import { IonIcon, IonInput, IonSelect, IonSelectOption } from "@ionic/vue"
-import { chevronDownOutline } from "ionicons/icons"
+import { IonItem, IonLabel, IonSelect, IonSelectOption } from "@ionic/vue"
 import { computed } from "vue"
 import SearchFilterCard from "@/components/SearchFilterCard.vue"
 import type { CatalogOption, ProductKind } from "@/domain/types/product"
@@ -115,9 +103,3 @@ defineEmits<{
 const tagsLabel = computed(() =>
   props.tags.length ? translate("{count} tags selected", { count: props.tags.length }) : translate("All tags"))
 </script>
-
-<style scoped>
-.tag-filter-trigger {
-  cursor: pointer;
-}
-</style>
